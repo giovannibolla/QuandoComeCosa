@@ -1,5 +1,10 @@
 # Comparatore
 
+<p>
+  <a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/english-scuro.svg"><img align="right" src="docs/english-chiaro.svg" height="38" alt="English"></picture></a>
+  <a href="https://giovannibolla.github.io/QuandoComeCosa/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/apri-scuro.svg"><img src="docs/apri-chiaro.svg" height="38" alt="Apri Comparatore"></picture></a>
+</p>
+
 Pagina statica per confrontare cose di mondi diversi nella stessa scala: un virus e il Sole, il PIL italiano e il patrimonio di Musk, un elefante e la Terra. HTML, CSS e JavaScript puri: niente framework, niente build. L’unico server esterno contattato è Wikipedia, per le voci mostrate sotto il confronto.
 
 ## Pubblicare su GitHub Pages
@@ -70,3 +75,4 @@ PIL, debito e patrimoni cambiano. Valori, date e i due cambi euro/dollaro sono i
 - `js/format.js`: numeri, unità e unità comuni (`units`)
 - `js/export.js`: esportazione PNG
 - `js/app.js`: stato, interfaccia, link
+- `docs/`: bottoni di questo README
