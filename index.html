@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Comparatore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Confronta dimensioni, distanze, pesi, forze, soldi, quantità, memoria, superfici, tempi e velocità di cose che appartengono a mondi diversi, in proporzioni reali.">
+<meta property="og:title" content="Comparatore">
+<meta property="og:description" content="Un virus accanto al Sole, il PIL accanto al patrimonio di Musk: metti a confronto cose di mondi diversi, in scala reale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='19' r='11' fill='%231f4e8c'/%3E%3Ccircle cx='27' cy='25' r='5' fill='%236f97c8'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("comparatore.tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="11" cy="12" r="11"/><circle cx="27" cy="18" r="5"/></svg><h1>Comparatore</h1></div>
+    <div class="end">
+      <button id="share" type="button" popovertarget="sharemenu" aria-haspopup="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.500M4.800 4.500L8 1.500l3.200 3M5 7H3v7.500h10V7h-2"/></svg>Condividi<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+      <div id="sharemenu" popover role="menu" aria-label="Condividi">
+        <button id="export" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.500 6.800L8 10.200l3.500-3.400M2.500 13.500h11"/></svg>Scarica PNG</button>
+        <button id="copy" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.500 9.500l3-3M7.500 4.500l1.300-1.300a2.800 2.800 0 0 1 4 4L11.500 8.500M8.500 11.500l-1.300 1.300a2.800 2.800 0 0 1-4-4L4.500 7.500"/></svg>Copia link</button>
+        <button id="send" type="button" role="menuitem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.500 1.500L1.500 6.500l5 3 3 5zM14.500 1.500l-8 8"/></svg>Invia link</button>
+      </div>
+      <button id="theme" type="button"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.500 9.500A6 6 0 0 1 6.500 2.500a6 6 0 1 0 7 7z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.500M8 13.500V15M1 8h1.500M13.500 8H15M3 3l1 1M12 12l1 1M13 3l-1 1M4 12l-1 1"/></svg></button>
+    </div>
+  </div>
+  <nav id="scopes" aria-label="Ambito di confronto"></nav>
+</header>
+
+<main>
+  <div class="tools" role="toolbar" aria-label="Strumenti">
+    <button id="add" class="primary" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Aggiungi oggetto</button>
+    <div class="sel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.800 10.500a4.300 4.300 0 1 1 4.400 0v1.200H5.800zM6.300 14h3.400"/></svg><select id="tries" aria-label="Suggerimenti"><option value="">Suggerimenti</option></select></div>
+    <div class="sel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 5h13v6h-13zM4.500 5v2.500M8 5v3.500M11.500 5v2.500"/></svg><select id="unit" aria-label="Unità di misura"></select></div>
+    <div class="zoom" role="group" aria-label="Zoom" id="zoombox">
+      <button id="out" type="button" aria-label="Riduci"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>
+      <div class="scale"><output id="zoomval" for="zoom">×1</output><input id="zoom" type="range" min="0" max="1" step="0.001" value="0" aria-label="Zoom"></div>
+      <button id="in" type="button" aria-label="Ingrandisci"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    </div>
+  </div>
+
+  <section id="board" aria-label="Confronto">
+    <div id="inner">
+      <svg id="stage" role="img" aria-labelledby="summary"></svg>
+      <div id="feet"></div>
+    </div>
+  </section>
+
+  <section id="pages" aria-label="Voci di Wikipedia"></section>
+  <p id="summary" class="sr"></p>
+</main>
+
+<div id="picker" popover="manual" role="dialog" aria-label="Scegli un oggetto">
+  <div class="search"><input id="q" type="search" placeholder="Cerca un oggetto" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="list" aria-label="Cerca un oggetto"><button id="closepick" type="button" aria-label="Chiudi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div id="list" role="listbox" aria-label="Oggetti"></div>
+  <button id="new" type="button" class="primary">Crea un oggetto tuo</button>
+</div>
+
+<dialog id="custom" aria-labelledby="customtitle">
+  <form method="dialog" id="form" novalidate>
+    <h2 id="customtitle">Crea un oggetto tuo</h2>
+    <label for="cname">Nome</label>
+    <input id="cname" maxlength="40" autocomplete="off" placeholder="Il mio stipendio">
+    <div class="pair">
+      <div><label for="cvalue">Valore</label><input id="cvalue" inputmode="decimal" autocomplete="off" placeholder="30.000"></div>
+      <div><label for="cunit">Unità</label><select id="cunit"></select></div>
+    </div>
+    <label for="cicon">Simbolo <small>facoltativo: un’emoji o fino a 4 lettere</small></label>
+    <input id="cicon" maxlength="8" autocomplete="off">
+    <p id="cmsg" role="status"></p>
+    <div class="actions"><button type="button" id="ccancel">Annulla</button><button class="primary" type="submit">Aggiungi al confronto</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:16px">Per usare il comparatore serve JavaScript.</p></noscript>
+
+<script src="js/i18n/it.js"></script>
+<script src="js/format.js"></script>
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
