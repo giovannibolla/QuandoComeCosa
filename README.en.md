@@ -7,6 +7,14 @@
 
 A static page that compares things from different worlds on the same scale: a virus and the Sun, Italy's GDP and Musk's net worth, an elephant and the Earth. Plain HTML, CSS and JavaScript: no framework, no build. The only external server it contacts is Wikipedia, for the articles shown below the comparison. The interface and the content are in Italian.
 
+![Jupiter filled with Earths: its diameter holds 10.97 of them](docs/copie.png)
+
+| | |
+|---|---|
+| ![A human, a Tyrannosaurus and a blue whale on the same scale](docs/animali.png)<br>Size: everything on the same real scale | ![Italy's GDP and Elon Musk's net worth as coins](docs/soldi.png)<br>Money: the area of each coin is proportional to its value |
+| ![The film Titanic, the Instagram app and a photo compared](docs/memoria.png)<br>Memory: a film, an app and a photo, in the dark theme | ![Africa, the United States and the European Union as squares](docs/superfici.png)<br>Surface: Africa, the United States and the European Union |
+| ![Bite of a Tyrannosaurus, a saltwater crocodile and a human](docs/forza.png)<br>Force: three bites, from Tyrannosaurus to human | ![Life expectancy, a lifetime of sleep and a bachelor's degree](docs/tempo.png)<br>Time: how much we sleep in a lifetime |
+
 ## Publishing on GitHub Pages
 
 1. Upload the contents of this folder to the root of a repository.
@@ -75,4 +83,4 @@ GDP, debt and net worths change. Values, dates and the two euro/dollar rates are
 - `js/format.js`: numbers, units and common units (`units`)
 - `js/export.js`: PNG export
 - `js/app.js`: state, interface, links
-- `docs/`: buttons of this README
+- `docs/`: buttons and screenshots of this README

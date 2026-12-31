@@ -7,6 +7,14 @@
 
 Pagina statica per confrontare cose di mondi diversi nella stessa scala: un virus e il Sole, il PIL italiano e il patrimonio di Musk, un elefante e la Terra. HTML, CSS e JavaScript puri: niente framework, niente build. L’unico server esterno contattato è Wikipedia, per le voci mostrate sotto il confronto.
 
+![Giove riempito di Terre: il suo diametro ne contiene 10,97](docs/copie.png)
+
+| | |
+|---|---|
+| ![Essere umano, tirannosauro e balenottera azzurra nella stessa scala](docs/animali.png)<br>Dimensioni: tutto nella stessa scala reale | ![PIL italiano e patrimonio di Elon Musk come monete](docs/soldi.png)<br>Soldi: l’area delle monete è proporzionale al valore |
+| ![Film Titanic, app Instagram e una foto a confronto](docs/memoria.png)<br>Memoria: un film, un’app e una foto, in tema scuro | ![Africa, Stati Uniti e Unione europea come quadrati](docs/superfici.png)<br>Superfici: Africa, Stati Uniti e Unione europea |
+| ![Morso del tirannosauro, del coccodrillo marino e dell’uomo](docs/forza.png)<br>Forza: tre morsi, dal tirannosauro all’uomo | ![Vita media, sonno di una vita e laurea triennale](docs/tempo.png)<br>Tempo: quanto dormiamo in una vita |
+
 ## Pubblicare su GitHub Pages
 
 1. Carica il contenuto di questa cartella nella radice di un repository.
@@ -75,4 +83,4 @@ PIL, debito e patrimoni cambiano. Valori, date e i due cambi euro/dollaro sono i
 - `js/format.js`: numeri, unità e unità comuni (`units`)
 - `js/export.js`: esportazione PNG
 - `js/app.js`: stato, interfaccia, link
-- `docs/`: bottoni di questo README
+- `docs/`: bottoni e schermate di questo README
